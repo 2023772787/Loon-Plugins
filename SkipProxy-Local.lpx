@@ -1,0 +1,19 @@
+#!name = Skip Proxy & Real-IP · Personal Edition
+#!desc = 本地网络兼容配置：HTTP代理绕过、真实IP解析、TestFlight解密排除
+#!author = Personal Edition / 参考 mieqq 与 Tartarus2014 的域名列表
+#!system = iOS,iPadOS,macOS
+#!date = 2026-12-16
+#!tag = 网络工具,本地插件
+
+# Version 1.0.0
+# 本文件不引用远程图标、脚本或规则订阅。
+# 域名列表参考 mieqq 的 skip-proxy-lists.sgmodule 及 Tartarus2014 的 Loon 移植版。
+# 不默认阻断银行服务域名；不改变主配置的分流策略或 TUN 路由。
+# 使用英文逗号分隔域名；按需增删。
+
+[General]
+skip-proxy = www.baidu.com,yunbusiness.ccb.com,wxh.wo.cn,gate.lagou.com,www.abchina.com.cn,www.shanbay.com,login-service.mobile-bank.psbc.com,mobile-bank.psbc.com,id6.me,www.163.com
+real-ip = easy-login.10099.com.cn,*-update.xoyocdn.com,id6.me,open.e.189.cn
+
+[MitM]
+hostname = -testflight.apple.com
