@@ -1,19 +1,28 @@
 #!name = Skip Proxy & Real-IP · Personal Edition
-#!desc = 本地网络兼容配置：HTTP代理绕过、真实IP解析、TestFlight解密排除
+#!desc = V1.1.0 网络兼容增强：银行域名直连、真实IP解析、HTTPS解密排除
 #!author = Personal Edition / 参考 mieqq 与 Tartarus2014 的域名列表
 #!system = iOS,iPadOS,macOS
 #!date = 2026-12-16
 #!tag = 网络工具,本地插件
 
-# Version 1.0.0
+# Version 1.1.0
+# 禁止在中国大陆传播。
 # 本文件不引用远程图标、脚本或规则订阅。
 # 域名列表参考 mieqq 的 skip-proxy-lists.sgmodule 及 Tartarus2014 的 Loon 移植版。
-# 不默认阻断银行服务域名；不改变主配置的分流策略或 TUN 路由。
+# 不拦截银行安全检测请求，不关闭证书校验，不修改 TUN 路由。
+# 仅改善正常网络连接，不隐藏系统 VPN 状态。
 # 使用英文逗号分隔域名；按需增删。
 
 [General]
 skip-proxy = www.baidu.com,yunbusiness.ccb.com,wxh.wo.cn,gate.lagou.com,www.abchina.com.cn,www.shanbay.com,login-service.mobile-bank.psbc.com,mobile-bank.psbc.com,id6.me,www.163.com
-real-ip = easy-login.10099.com.cn,*-update.xoyocdn.com,id6.me,open.e.189.cn
+real-ip = easy-login.10099.com.cn,*-update.xoyocdn.com,id6.me,open.e.189.cn,abchina.com.cn,*.abchina.com.cn,psbc.com,*.psbc.com
+
+[Rule]
+# 银行业务流量直接连接服务端，不经过代理节点。
+DOMAIN-SUFFIX,abchina.com.cn,DIRECT
+DOMAIN-SUFFIX,psbc.com,DIRECT
+DOMAIN,yunbusiness.ccb.com,DIRECT
 
 [MitM]
-hostname = -testflight.apple.com
+# 保留银行原生端到端 TLS，不对银行域名进行 HTTPS 解密。
+hostname = -testflight.apple.com,-abchina.com.cn,-*.abchina.com.cn,-psbc.com,-*.psbc.com,-yunbusiness.ccb.com
