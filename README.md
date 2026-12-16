@@ -5,7 +5,7 @@
 >
 > 本仓库仅供个人网络配置研究、学习及兼容性测试使用。禁止在中国大陆地区转载、转发、镜像、分发、公开推广或以其他方式传播本仓库内容及订阅链接。请遵守所在地适用的法律法规及相关服务条款。
 
-![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+![Version](https://img.shields.io/badge/Version-1.1.0-blue)
 ![Platform](https://img.shields.io/badge/Platform-Loon-orange)
 ![Usage](https://img.shields.io/badge/Usage-Personal-lightgrey)
 
@@ -19,7 +19,7 @@
 
 | 插件名称 | 版本 | 功能 | 文件 |
 | --- | --- | --- | --- |
-| Skip Proxy & Real-IP · Personal Edition | v1.0.0 | HTTP 代理绕过、真实 IP 解析、TestFlight 解密排除 | [查看源码](./SkipProxy-Local.lpx) |
+| Skip Proxy & Real-IP · Personal Edition | v1.1.0 | HTTP 代理绕过、真实 IP 解析、TestFlight 解密排除 | [查看源码](./SkipProxy-Local.lpx) |
 
 ### 主要功能
 
@@ -29,7 +29,7 @@
 - 静态配置：无需额外运行远程脚本。
 - 独立维护：规则可直接在本仓库修改，通常不需要更换订阅地址。
 
-上述功能不等于强制直连，也不保证所有应用兼容；插件不会主动修改主配置的分流规则或 TUN 路由。
+V1.1.0 另外包含指定银行域名的 DIRECT 规则及 HTTPS 解密排除。插件不修改 TUN 路由、不隐藏系统 VPN 状态，也不拦截银行安全检测请求。用户实测农业银行在 VPN 开启时仍有提示，当前版本未解决该问题。
 
 ## 订阅地址
 
@@ -76,6 +76,13 @@ https://raw.githubusercontent.com/2023772787/Loon-Plugins/main/SkipProxy-Local.l
 按实际使用需求手动维护，可能包括规则修订、兼容性调整、问题修复和说明文档更新。不承诺固定更新频率或永久可用性。
 
 ## 更新日志
+
+### v1.1.0 · 2026-12-16
+
+- 新增指定银行域名直连及真实 IP 解析、HTTPS 解密排除。
+- 用户实测农业银行仍提示代理；不宣称已解决。
+- 核对 Loon 官方文档：3.5.0 (968) 起由 Loon 自动识别 skip-first-packet 相关服务，无需在新版中恢复该旧参数。
+- [Loon 官方通用配置文档](https://nsloon.app/docs/General/)。
 
 ### v1.0.0 · 2026-12-16
 
